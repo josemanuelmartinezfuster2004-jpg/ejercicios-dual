@@ -1,7 +1,6 @@
 * {
     box-sizing: border-box;
 }
-
 html,
 body {
     margin: 0;
@@ -9,18 +8,15 @@ body {
     width: 100%;
     min-height: 100%;
 }
-
 body {
     font-family: Arial, sans-serif;
     background-color: hsl(0, 0%, 95%);
     color: hsl(0, 0%, 15%);
 }
-
 a {
     color: inherit;
     text-decoration: none;
 }
-
 p,
 h1,
 h2,
@@ -30,213 +26,120 @@ h5,
 h6 {
     margin: 0;
 }
-
 img {
     display: block;
     max-width: 100%;
 }
-
 svg {
     display: block;
 }
-
-
-/* =========================================================
-   HEADER Y MENÚ
-   ========================================================= */
-
 header {
     width: 100%;
 }
-
 .menu {
     display: grid;
-
-    /* Logo + 5 botones */
     grid-template-columns:
         minmax(100px, 1fr)
         repeat(5, minmax(120px, 1fr));
-
     align-items: stretch;
-
     gap: 0.75rem;
-
     width: 100%;
     min-height: 6rem;
-
     padding: 0.75rem;
-
     background-color: hsl(0, 89%, 34%);
 }
-
-
-/* -------------------------
-   LOGO
-   ------------------------- */
-
 .logo {
     display: flex;
     align-items: center;
     justify-content: center;
-
     min-width: 0;
 }
-
 .logo img {
     width: 5rem;
     height: 5rem;
-
     object-fit: cover;
-
     border-radius: 0;
 }
-
-
-/* -------------------------
-   BOTONES DEL MENÚ
-   ------------------------- */
-
 .boton-menu {
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
     justify-content: center;
-
     gap: 0.4rem;
-
     min-width: 0;
     min-height: 4.5rem;
-
     padding: 0.5rem;
-
     border: 0.1rem solid hsl(50, 70%, 35%);
     border-radius: 0;
-
     background-color: hsl(50, 75%, 55%);
-
     color: hsl(0, 0%, 10%);
-
     text-align: center;
-
     font-weight: bold;
-
     overflow-wrap: break-word;
 }
-
-
-/* SVG DEL MENÚ */
-
 .boton-menu svg {
     width: 2rem;
     height: 2rem;
-
     flex-shrink: 0;
-
     fill: currentColor;
 }
-
-
-/* Texto de los botones */
-
 .boton-menu span {
     display: block;
-
     width: 100%;
-
     font-size: 0.9rem;
-
     line-height: 1.15;
-
     overflow-wrap: break-word;
 }
-
-
-/* Hover */
-
 .boton-menu:hover {
     background-color: hsl(50, 75%, 62%);
 }
-
-
-/* =========================================================
-   PÁGINA DE INICIO
-   ========================================================= */
-
 .portada {
     display: grid;
-
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto 1fr;
-
     width: 100%;
     min-height: 80vh;
 }
 
 .caja-portada {
     grid-row: 1 / 3;
-
     width: 100%;
     height: 80vh;
-
     overflow: hidden;
 }
-
 .caja-portada img {
     width: 100%;
     height: 100%;
-
     object-fit: cover;
 }
-
 .titulo-portada,
 .informacion-portada {
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     padding: 2rem;
-
     text-align: center;
 }
-
 .titulo-portada {
     background-color: hsl(61, 100%, 51%);
 }
-
 .titulo-portada h1 {
     font-size: clamp(2rem, 5vw, 5rem);
 }
-
 .informacion-portada {
     background-color: hsl(61, 100%, 51%);
 }
-
 .informacion-portada p {
     max-width: 45rem;
-
     line-height: 1.6;
 }
-
-
-/* =========================================================
-   CARRUSEL
-   ========================================================= */
-
 .carrusel {
     position: relative;
-
     display: flex;
-
     align-items: center;
-
     width: 100%;
     min-height: 80vh;
-
     padding: 3rem 4rem;
-
     background:
         linear-gradient(
             hsl(0 0% 0% / 0.55),
@@ -244,53 +147,35 @@ header {
         ),
         url("imajenes/logo.jpg") center / cover no-repeat;
 }
-
 .cards {
     display: grid;
-
     grid-auto-flow: column;
-
     grid-auto-columns: calc((100% - 2rem) / 3);
-
     gap: 1rem;
-
     width: 100%;
-
     overflow-x: auto;
-
     scroll-snap-type: x mandatory;
-
     scrollbar-width: none;
 }
-
 .cards::-webkit-scrollbar {
     display: none;
 }
-
 .card {
     overflow: hidden;
-
     border-radius: 0;
-
     background-color: hsl(0 0% 10% / 0.95);
-
     color: white;
-
     scroll-snap-align: start;
 }
-
 .card img {
     width: 100%;
     height: 15rem;
-
     object-fit: cover;
 }
 
 .card-contenido {
     display: grid;
-
     gap: 0.75rem;
-
     padding: 1.25rem;
 }
 
@@ -301,258 +186,151 @@ header {
 .card-contenido p {
     line-height: 1.5;
 }
-
-
-/* BOTONES DEL CARRUSEL */
-
 .carrusel-boton {
     position: relative;
-
     z-index: 2;
-
     display: grid;
-
     place-items: center;
-
     flex-shrink: 0;
-
     width: 3rem;
     height: 3rem;
-
     margin: 0 0.75rem;
-
     border: 0;
-
     border-radius: 0;
-
     background-color: hsl(50, 75%, 55%);
-
     color: hsl(0, 0%, 10%);
-
     font-size: 2rem;
-
     cursor: pointer;
 }
-
 .carrusel-boton:hover {
     background-color: hsl(50, 75%, 62%);
 }
-
-
-/* =========================================================
-   INSTALACIONES Y UBICACIÓN
-   ========================================================= */
-
 .ubicacion {
     display: grid;
-
     grid-template-columns: 1fr 1fr;
-
     width: 100%;
     min-height: 80vh;
 }
-
-
-/* INSTALACIONES */
-
 .instalaciones {
     display: grid;
-
     grid-template-columns: 1fr 1fr;
-
     align-items: center;
-
     gap: 1.5rem;
-
     width: 100%;
-
     padding: 2rem;
-
     background-color: hsl(61, 100%, 51%);
 }
 
 .imagen-instalaciones {
     width: 100%;
     height: 14rem;
-
     overflow: hidden;
 }
 
 .imagen-instalaciones img {
     width: 100%;
     height: 100%;
-
     object-fit: cover;
 }
-
 .texto-instalaciones {
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
-
     gap: 1rem;
-
     width: 100%;
-
     padding: 1rem;
 }
-
 .texto-instalaciones h1 {
     font-size: clamp(1.5rem, 3vw, 2.5rem);
-
     color: hsl(0, 89%, 34%);
-
     text-transform: capitalize;
 }
-
 .texto-instalaciones p {
     font-size: 1rem;
-
     line-height: 1.6;
 }
-
-
-/* MAPA */
-
 .ubicacion-mapa {
     display: grid;
-
     grid-template-rows: auto 1fr;
-
     width: 100%;
-
     background-color: hsl(0, 0%, 95%);
 }
-
 .ubicacion-mapa h2 {
     padding: 1.5rem;
-
     text-align: center;
-
     font-size: clamp(1.5rem, 3vw, 2.5rem);
-
     color: hsl(0, 89%, 34%);
 }
-
 .mapa {
     min-height: 0;
 }
-
 .mapa iframe {
     display: block;
-
     width: 100%;
     height: 100%;
-
     min-height: 30rem;
-
     border: 0;
 }
-
-
-/* =========================================================
-   CALENDARIO - PROMOCIONES Y EVENTOS
-   ========================================================= */
-
 .calendario {
     width: 100%;
     min-height: 80vh;
-
     padding: 2rem;
-
     background-color: hsl(0, 0%, 95%);
 }
-
 .cabecera-calendario {
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     min-height: 5rem;
-
     padding: 1rem;
-
     background-color: hsl(0, 89%, 34%);
-
     color: white;
 }
 
 .cabecera-calendario h1 {
     font-size: clamp(2rem, 4vw, 3rem);
 }
-
 .dias-semana {
     display: grid;
-
     grid-template-columns: repeat(7, 1fr);
-
     background-color: hsl(197, 100%, 50%);
-
     color: white;
-
     font-weight: bold;
-
     text-align: center;
 }
-
 .dias-semana div {
     padding: 1rem 0.5rem;
-
     border: 0.0625rem solid hsl(0, 0%, 85%);
 }
-
 .dias-mes {
     display: grid;
-
     grid-template-columns: repeat(7, 1fr);
-
     min-height: 60vh;
-
     background-color: white;
 }
 
 .dia {
     display: flex;
-
     align-items: flex-start;
     justify-content: flex-start;
-
     min-height: 8rem;
-
     padding: 0.75rem;
-
     border: 0.0625rem solid hsl(0, 0%, 85%);
-
     background-color: white;
 }
-
 .dia span {
     font-size: 1.2rem;
-
     font-weight: bold;
-
     color: hsl(0, 0%, 20%);
 }
-
 .dia:hover {
     background-color: hsl(61, 100%, 95%);
 }
-
 .vacio {
     background-color: hsl(0, 0%, 92%);
 }
-
-
-/* =========================================================
-   RESERVAS
-   ========================================================= */
-
 .main-reservas {
     display: flex;
-
     justify-content: center;
 
     width: 100%;
