@@ -1,0 +1,1120 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: hsl(0, 0%, 95%);
+    color: hsl(0, 0%, 15%);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+svg {
+    display: block;
+}
+
+
+/* =========================================================
+   HEADER Y MENÚ
+   ========================================================= */
+
+header {
+    width: 100%;
+}
+
+.menu {
+    display: grid;
+
+    /* Logo + 5 botones */
+    grid-template-columns:
+        minmax(100px, 1fr)
+        repeat(5, minmax(120px, 1fr));
+
+    align-items: stretch;
+
+    gap: 0.75rem;
+
+    width: 100%;
+    min-height: 6rem;
+
+    padding: 0.75rem;
+
+    background-color: hsl(0, 89%, 34%);
+}
+
+
+/* -------------------------
+   LOGO
+   ------------------------- */
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+}
+
+.logo img {
+    width: 5rem;
+    height: 5rem;
+
+    object-fit: cover;
+
+    border-radius: 0;
+}
+
+
+/* -------------------------
+   BOTONES DEL MENÚ
+   ------------------------- */
+
+.boton-menu {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.4rem;
+
+    min-width: 0;
+    min-height: 4.5rem;
+
+    padding: 0.5rem;
+
+    border: 0.1rem solid hsl(50, 70%, 35%);
+    border-radius: 0;
+
+    background-color: hsl(50, 75%, 55%);
+
+    color: hsl(0, 0%, 10%);
+
+    text-align: center;
+
+    font-weight: bold;
+
+    overflow-wrap: break-word;
+}
+
+
+/* SVG DEL MENÚ */
+
+.boton-menu svg {
+    width: 2rem;
+    height: 2rem;
+
+    flex-shrink: 0;
+
+    fill: currentColor;
+}
+
+
+/* Texto de los botones */
+
+.boton-menu span {
+    display: block;
+
+    width: 100%;
+
+    font-size: 0.9rem;
+
+    line-height: 1.15;
+
+    overflow-wrap: break-word;
+}
+
+
+/* Hover */
+
+.boton-menu:hover {
+    background-color: hsl(50, 75%, 62%);
+}
+
+
+/* =========================================================
+   PÁGINA DE INICIO
+   ========================================================= */
+
+.portada {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+
+    width: 100%;
+    min-height: 80vh;
+}
+
+.caja-portada {
+    grid-row: 1 / 3;
+
+    width: 100%;
+    height: 80vh;
+
+    overflow: hidden;
+}
+
+.caja-portada img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.titulo-portada,
+.informacion-portada {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 2rem;
+
+    text-align: center;
+}
+
+.titulo-portada {
+    background-color: hsl(61, 100%, 51%);
+}
+
+.titulo-portada h1 {
+    font-size: clamp(2rem, 5vw, 5rem);
+}
+
+.informacion-portada {
+    background-color: hsl(61, 100%, 51%);
+}
+
+.informacion-portada p {
+    max-width: 45rem;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   CARRUSEL
+   ========================================================= */
+
+.carrusel {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+    min-height: 80vh;
+
+    padding: 3rem 4rem;
+
+    background:
+        linear-gradient(
+            hsl(0 0% 0% / 0.55),
+            hsl(0 0% 0% / 0.55)
+        ),
+        url("imajenes/logo.jpg") center / cover no-repeat;
+}
+
+.cards {
+    display: grid;
+
+    grid-auto-flow: column;
+
+    grid-auto-columns: calc((100% - 2rem) / 3);
+
+    gap: 1rem;
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: none;
+}
+
+.cards::-webkit-scrollbar {
+    display: none;
+}
+
+.card {
+    overflow: hidden;
+
+    border-radius: 0;
+
+    background-color: hsl(0 0% 10% / 0.95);
+
+    color: white;
+
+    scroll-snap-align: start;
+}
+
+.card img {
+    width: 100%;
+    height: 15rem;
+
+    object-fit: cover;
+}
+
+.card-contenido {
+    display: grid;
+
+    gap: 0.75rem;
+
+    padding: 1.25rem;
+}
+
+.card-contenido h2 {
+    font-size: 1.5rem;
+}
+
+.card-contenido p {
+    line-height: 1.5;
+}
+
+
+/* BOTONES DEL CARRUSEL */
+
+.carrusel-boton {
+    position: relative;
+
+    z-index: 2;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 3rem;
+    height: 3rem;
+
+    margin: 0 0.75rem;
+
+    border: 0;
+
+    border-radius: 0;
+
+    background-color: hsl(50, 75%, 55%);
+
+    color: hsl(0, 0%, 10%);
+
+    font-size: 2rem;
+
+    cursor: pointer;
+}
+
+.carrusel-boton:hover {
+    background-color: hsl(50, 75%, 62%);
+}
+
+
+/* =========================================================
+   INSTALACIONES Y UBICACIÓN
+   ========================================================= */
+
+.ubicacion {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    width: 100%;
+    min-height: 80vh;
+}
+
+
+/* INSTALACIONES */
+
+.instalaciones {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 1.5rem;
+
+    width: 100%;
+
+    padding: 2rem;
+
+    background-color: hsl(61, 100%, 51%);
+}
+
+.imagen-instalaciones {
+    width: 100%;
+    height: 14rem;
+
+    overflow: hidden;
+}
+
+.imagen-instalaciones img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.texto-instalaciones {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 1rem;
+
+    width: 100%;
+
+    padding: 1rem;
+}
+
+.texto-instalaciones h1 {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+
+    color: hsl(0, 89%, 34%);
+
+    text-transform: capitalize;
+}
+
+.texto-instalaciones p {
+    font-size: 1rem;
+
+    line-height: 1.6;
+}
+
+
+/* MAPA */
+
+.ubicacion-mapa {
+    display: grid;
+
+    grid-template-rows: auto 1fr;
+
+    width: 100%;
+
+    background-color: hsl(0, 0%, 95%);
+}
+
+.ubicacion-mapa h2 {
+    padding: 1.5rem;
+
+    text-align: center;
+
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+
+    color: hsl(0, 89%, 34%);
+}
+
+.mapa {
+    min-height: 0;
+}
+
+.mapa iframe {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 30rem;
+
+    border: 0;
+}
+
+
+/* =========================================================
+   CALENDARIO - PROMOCIONES Y EVENTOS
+   ========================================================= */
+
+.calendario {
+    width: 100%;
+    min-height: 80vh;
+
+    padding: 2rem;
+
+    background-color: hsl(0, 0%, 95%);
+}
+
+.cabecera-calendario {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 5rem;
+
+    padding: 1rem;
+
+    background-color: hsl(0, 89%, 34%);
+
+    color: white;
+}
+
+.cabecera-calendario h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.dias-semana {
+    display: grid;
+
+    grid-template-columns: repeat(7, 1fr);
+
+    background-color: hsl(197, 100%, 50%);
+
+    color: white;
+
+    font-weight: bold;
+
+    text-align: center;
+}
+
+.dias-semana div {
+    padding: 1rem 0.5rem;
+
+    border: 0.0625rem solid hsl(0, 0%, 85%);
+}
+
+.dias-mes {
+    display: grid;
+
+    grid-template-columns: repeat(7, 1fr);
+
+    min-height: 60vh;
+
+    background-color: white;
+}
+
+.dia {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    min-height: 8rem;
+
+    padding: 0.75rem;
+
+    border: 0.0625rem solid hsl(0, 0%, 85%);
+
+    background-color: white;
+}
+
+.dia span {
+    font-size: 1.2rem;
+
+    font-weight: bold;
+
+    color: hsl(0, 0%, 20%);
+}
+
+.dia:hover {
+    background-color: hsl(61, 100%, 95%);
+}
+
+.vacio {
+    background-color: hsl(0, 0%, 92%);
+}
+
+
+/* =========================================================
+   RESERVAS
+   ========================================================= */
+
+.main-reservas {
+    display: flex;
+
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 80vh;
+
+    padding: 3rem 1.5rem;
+
+    background-color: hsl(61, 100%, 51%);
+}
+
+
+/* CAJA DEL FORMULARIO */
+
+.formulario-reserva {
+    width: 100%;
+    max-width: 60rem;
+
+    padding: 2.5rem;
+
+    background-color: white;
+
+    border: 0.15rem solid hsl(0, 89%, 34%);
+
+    box-shadow: 0 0.5rem 1.5rem hsl(0 0% 0% / 0.2);
+}
+
+
+/* TITULO */
+
+.titulo-reserva {
+    display: grid;
+
+    gap: 1rem;
+
+    margin-bottom: 2rem;
+
+    text-align: center;
+}
+
+.titulo-reserva h1 {
+    color: hsl(0, 89%, 34%);
+
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.titulo-reserva p {
+    line-height: 1.5;
+}
+
+
+/* FORMULARIO */
+
+.formulario-reserva form {
+    display: grid;
+
+    gap: 1.25rem;
+
+    width: 100%;
+}
+
+
+/* GRUPOS */
+
+.grupo-formulario {
+    display: grid;
+
+    gap: 0.5rem;
+
+    width: 100%;
+}
+
+.grupo-formulario label {
+    font-weight: bold;
+
+    color: hsl(0, 0%, 20%);
+}
+
+
+/* FILAS */
+
+.fila-formulario {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 1rem;
+
+    width: 100%;
+}
+
+
+/* INPUTS */
+
+.grupo-formulario input,
+.grupo-formulario select,
+.grupo-formulario textarea {
+    width: 100%;
+
+    padding: 0.85rem;
+
+    border: 0.1rem solid hsl(0, 0%, 65%);
+
+    border-radius: 0;
+
+    background-color: white;
+
+    color: hsl(0, 0%, 15%);
+
+    font-family: Arial, sans-serif;
+
+    font-size: 1rem;
+}
+
+.grupo-formulario textarea {
+    resize: vertical;
+
+    min-height: 8rem;
+}
+
+.grupo-formulario input:focus,
+.grupo-formulario select:focus,
+.grupo-formulario textarea:focus {
+    outline: 0.15rem solid hsl(197, 100%, 50%);
+
+    border-color: hsl(197, 100%, 50%);
+}
+
+
+/* CHECKBOX */
+
+.aceptar-reserva {
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.5rem;
+
+    width: 100%;
+}
+
+.aceptar-reserva label {
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.5rem;
+
+    cursor: pointer;
+}
+
+.aceptar-reserva input {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+
+/* BOTÓN RESERVA */
+
+.boton-reserva {
+    width: 100%;
+
+    min-height: 3.5rem;
+
+    padding: 0.75rem 1rem;
+
+    border: 0.1rem solid hsl(50, 70%, 35%);
+
+    border-radius: 0;
+
+    background-color: hsl(50, 75%, 55%);
+
+    color: hsl(0, 0%, 10%);
+
+    font-size: 1.1rem;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.boton-reserva:hover {
+    background-color: hsl(50, 75%, 62%);
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    align-items: center;
+
+    gap: 1rem;
+
+    width: 100%;
+
+    min-height: 10rem;
+
+    padding: 2rem 1rem;
+
+    background-color: hsl(0, 89%, 34%);
+
+    color: white;
+}
+
+.contacto-footer {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.75rem;
+
+    text-align: center;
+}
+
+.contacto-footer a {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.contacto-footer svg {
+    width: 3rem;
+    height: 3rem;
+
+    fill: currentColor;
+}
+
+.contacto-footer p {
+    max-width: 100%;
+
+    overflow-wrap: break-word;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 70rem) {
+
+    /* MENÚ */
+
+    .menu {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .logo {
+        grid-column: 1 / -1;
+    }
+
+    .logo img {
+        width: 4.5rem;
+        height: 4.5rem;
+    }
+
+
+    /* INICIO */
+
+    .portada {
+        min-height: auto;
+    }
+
+    .caja-portada {
+        height: 60vh;
+    }
+
+
+    /* CARRUSEL */
+
+    .cards {
+        grid-auto-columns: calc((100% - 1rem) / 2);
+    }
+
+
+    /* INSTALACIONES */
+
+    .ubicacion {
+        grid-template-columns: 1fr;
+    }
+
+    .ubicacion-mapa {
+        min-height: 50vh;
+    }
+
+
+    /* FOOTER */
+
+    footer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================================================
+   MÓVIL
+   ========================================================= */
+
+@media (max-width: 50rem) {
+
+    /* MENÚ */
+
+    .menu {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 0.5rem;
+
+        padding: 0.5rem;
+    }
+
+    .logo {
+        grid-column: 1 / -1;
+
+        padding: 0.5rem;
+    }
+
+    .logo img {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .boton-menu {
+        min-height: 4rem;
+
+        padding: 0.4rem;
+    }
+
+    .boton-menu svg {
+        width: 1.7rem;
+        height: 1.7rem;
+    }
+
+    .boton-menu span {
+        font-size: 0.75rem;
+    }
+
+
+    /* INICIO */
+
+    .portada {
+        grid-template-columns: 1fr;
+
+        grid-template-rows: auto;
+    }
+
+    .caja-portada {
+        grid-row: auto;
+
+        height: 50vh;
+    }
+
+    .titulo-portada,
+    .informacion-portada {
+        padding: 2rem 1rem;
+    }
+
+
+    /* CARRUSEL */
+
+    .carrusel {
+        min-height: 70vh;
+
+        padding: 2rem 3rem;
+    }
+
+    .cards {
+        grid-auto-columns: 100%;
+    }
+
+    .card img {
+        height: 13rem;
+    }
+
+
+    /* INSTALACIONES */
+
+    .instalaciones {
+        grid-template-columns: 1fr;
+
+        gap: 1rem;
+
+        padding: 1.5rem;
+    }
+
+    .imagen-instalaciones {
+        height: 15rem;
+    }
+
+    .texto-instalaciones {
+        padding: 0.5rem;
+
+        text-align: center;
+
+        align-items: center;
+    }
+
+
+    /* CALENDARIO */
+
+    .calendario {
+        padding: 1rem;
+    }
+
+    .dias-semana div {
+        padding: 0.75rem 0.25rem;
+
+        font-size: 0.85rem;
+    }
+
+    .dia {
+        min-height: 6rem;
+
+        padding: 0.5rem;
+    }
+
+
+    /* RESERVAS */
+
+    .main-reservas {
+        padding: 2rem 1rem;
+    }
+
+    .formulario-reserva {
+        padding: 1.5rem;
+    }
+
+    .fila-formulario {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* MAPA */
+
+    .mapa iframe {
+        min-height: 25rem;
+    }
+}
+
+
+/* =========================================================
+   MÓVIL PEQUEÑO
+   ========================================================= */
+
+@media (max-width: 30rem) {
+
+    /* MENÚ */
+
+    .menu {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .boton-menu {
+        min-height: 3.8rem;
+    }
+
+    .boton-menu svg {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .boton-menu span {
+        font-size: 0.7rem;
+    }
+
+
+    /* CARRUSEL */
+
+    .carrusel {
+        padding: 2rem 1rem;
+    }
+
+    .carrusel-boton {
+        position: absolute;
+
+        top: 50%;
+
+        margin: 0;
+
+        transform: translateY(-50%);
+    }
+
+    .carrusel-boton:hover {
+        transform: translateY(-50%);
+    }
+
+    .anterior {
+        left: 0.25rem;
+    }
+
+    .siguiente {
+        right: 0.25rem;
+    }
+
+
+    /* CALENDARIO */
+
+    .calendario {
+        padding: 0.5rem;
+    }
+
+    .cabecera-calendario {
+        min-height: 4rem;
+    }
+
+    .dias-semana div {
+        padding: 0.5rem 0.1rem;
+
+        font-size: 0.65rem;
+    }
+
+    .dia {
+        min-height: 4rem;
+
+        padding: 0.3rem;
+    }
+
+    .dia span {
+        font-size: 0.85rem;
+    }
+
+
+    /* RESERVAS */
+
+    .main-reservas {
+        padding: 1rem 0.5rem;
+    }
+
+    .formulario-reserva {
+        padding: 1rem;
+
+        border-width: 0.1rem;
+    }
+
+    .titulo-reserva {
+        margin-bottom: 1.5rem;
+    }
+
+    .titulo-reserva h1 {
+        font-size: 2rem;
+    }
+
+    .grupo-formulario input,
+    .grupo-formulario select,
+    .grupo-formulario textarea {
+        padding: 0.75rem;
+    }
+
+
+    /* FOOTER */
+
+    footer {
+        grid-template-columns: 1fr;
+
+        padding: 2rem 1rem;
+    }
+}
