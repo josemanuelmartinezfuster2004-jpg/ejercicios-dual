@@ -1,0 +1,17 @@
+.contacto {
+  background-color: rgb(96, 96, 114);
+  border: 3px solid;
+  margin: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30rem;
+  margin: 10rem;
+}
+.enviar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

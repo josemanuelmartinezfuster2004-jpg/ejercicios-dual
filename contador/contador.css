@@ -1,0 +1,72 @@
+
+html,
+body {
+color: hsl(0, 0%, 13%);
+font-family: 'Roboto', sans-serif;
+height: 100%;
+margin: 0;
+padding: 0;
+width: 100%;
+}
+
+a {
+text-decoration: none;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+margin: 0;
+}
+
+.caja-contador {
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    width: 20rem;
+    height: 5rem;
+    background-color: hsl(0, 0%, 75%);
+    border: 5px solid hsl(0, 0%, 0%);
+}
+.pantalla input{
+    width: 10rem;
+    height: 3rem;
+    background-color: hsl(0, 0%, 75%);
+     border: 5px solid hsl(0, 0%, 75%);
+    text-align: center;
+    font-size: 3rem;
+    outline: none;
+}
+.boton-menos {
+    width: 10rem;
+    height: 3rem;
+    background-color: red;
+    cursor: pointer;
+    font-size: 3rem;
+    border-radius: 10%;
+    display:flex;
+    justify-content: center;
+    align-items: center;   
+}
+.boton-mas {
+    width: 10rem;
+    height: 3rem;
+    background-color: green;
+    cursor: pointer;
+    font-size: 3rem;
+    border-radius: 10%;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
